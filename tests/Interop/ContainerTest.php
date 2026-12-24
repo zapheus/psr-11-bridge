@@ -3,59 +3,54 @@
 namespace Zapheus\Bridge\Psr\Interop;
 
 use Zapheus\Bridge\Psr\Fixture\FoodController;
-use Zapheus\Bridge\Psr\Fixture\TestController;
-use Zapheus\Container\Container as ZapheusContainer;
+use Zapheus\Bridge\Psr\Testcase;
+use Zapheus\Container\Container as Base;
 
 /**
- * PSR-11 Container Test
- *
  * @package Zapheus
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class ContainerTest extends \PHPUnit_Framework_TestCase
+class ContainerTest extends Testcase
 {
     /**
      * @var \Psr\Container\ContainerInterface
      */
-    protected $container;
+    protected $self;
 
     /**
-     * Sets up the container instance.
-     *
      * @return void
      */
-    public function setUp()
+    public function test_passed_if_entry_exists()
     {
-        $container = new ZapheusContainer;
+        $expect = true;
 
-        $container->set('food', new FoodController);
+        $actual = $this->self->has('food');
 
-        $this->container = new Container($container);
+        $this->assertEquals($expect, $actual);
     }
 
     /**
-     * Tests ContainerInterface::get.
-     *
      * @return void
      */
-    public function testGetMethod()
+    public function test_passed_if_entry_is_returned()
     {
-        $expected = new FoodController;
+        $expect = new FoodController;
 
-        $result = $this->container->get('food');
+        $actual = $this->self->get('food');
 
-        $this->assertEquals($expected, $result);
+        $this->assertEquals($expect, $actual);
     }
 
     /**
-     * Tests ContainerInterface::has.
-     *
      * @return void
      */
-    public function testHasMethod()
+    protected function doSetUp()
     {
-        $exists = $this->container->has('food');
+        $zapheus = new Base;
 
-        $this->assertTrue($exists);
+        $zapheus->set('food', new FoodController);
+
+        $this->self = new Container($zapheus);
     }
 }
