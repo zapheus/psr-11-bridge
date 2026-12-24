@@ -1,8 +1,8 @@
 {
   "name": "zapheus/psr-11-bridge",
-  "description": "PSR-11 bridge for Zapheus framework.",
-  "keywords": ["bridge", "container", "psr-11", "zapheus"],
-  "homepage": "https://zapheus.github.io/psr-bridge/",
+  "description": "PSR-11 bridge for Zapheus.",
+  "keywords": ["container", "psr-11", "zapheus"],
+  "homepage": "https://roug.in/zapheus",
   "license": "MIT",
   "authors":
   [
@@ -16,8 +16,8 @@
   "require":
   {
     "php": ">=5.3.0",
-    "psr/container": "~1.0",
-    "zapheus/zapheus": "~0.1"
+    "psr/container": "~1.0|~2.0",
+    "zapheus/zapheus": "dev-master"
   },
   "require-dev":
   {
