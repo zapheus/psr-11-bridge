@@ -1,4 +1,4 @@
-# PSR-11 (Container) Bridge
+# PSR-11 Bridge
 
 [![Latest Version on Packagist][ico-version]][link-packagist]
 [![Software License][ico-license]][link-license]
@@ -6,7 +6,7 @@
 [![Coverage Status][ico-coverage]][link-coverage]
 [![Total Downloads][ico-downloads]][link-downloads]
 
-Converts [PSR-11](https://www.php-fig.org/psr/psr-11) packages to [Zapheus](https://roug.in/zapheus/) containers and vice versa with its own PSR-11 implementation.
+Converts [PSR-11](https://www.php-fig.org/psr/psr-11) (Container) packages to [Zapheus](https://roug.in/zapheus/) containers and vice versa with its own PSR-11 implementation.
 
 ## Installation
 
