@@ -3,14 +3,18 @@
 namespace Zapheus\Bridge\Psr;
 
 use Psr\Container\ContainerInterface;
-use Zapheus\Container\Container as BaseContainer;
+
+Version::register('Container');
 
 /**
- * Container
+ * @method mixed   get(string $id)
+ * @method boolean has(string $id)
+ * @method self    set(string $id, $concrete)
  *
  * @package Zapheus
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class Container extends BaseContainer implements ContainerInterface
+class Container extends PsrContainer implements ContainerInterface
 {
 }

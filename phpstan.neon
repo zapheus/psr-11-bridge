@@ -1,5 +1,16 @@
 parameters:
+  reportUnmatchedIgnoredErrors: false
+  bootstrapFiles:
+    - src/Aliases.php
   level: 10
   paths:
     - src
     - tests
+  excludePaths:
+    analyse:
+      - src/V1
+      - src/V2
+      - src/Interop/V1
+      - src/Interop/V2
+  ignoreErrors:
+    - '#^Call to function method_exists\(\) with ReflectionMethod and ''hasReturnType'' will always evaluate to true\.$#'

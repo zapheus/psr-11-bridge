@@ -2,16 +2,15 @@
 
 namespace Zapheus\Bridge\Psr\Zapheus;
 
-use Psr\Container\ContainerInterface as PsrContainerInterface;
-use Zapheus\Container\ContainerInterface;
+use Psr\Container\ContainerInterface as Psr;
+use Zapheus\Contract\Container\Container as Zapheus;
 
 /**
- * Zapheus to PSR-11 Container Bridge
- *
  * @package Zapheus
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class Container implements ContainerInterface
+class Container implements Zapheus
 {
     /**
      * @var \Psr\Container\ContainerInterface
@@ -23,7 +22,7 @@ class Container implements ContainerInterface
      *
      * @param \Psr\Container\ContainerInterface $container
      */
-    public function __construct(PsrContainerInterface $container)
+    public function __construct(Psr $container)
     {
         $this->container = $container;
     }
@@ -31,7 +30,8 @@ class Container implements ContainerInterface
     /**
      * Finds an entry of the container by its identifier and returns it.
      *
-     * @param  string $id
+     * @param string $id
+     *
      * @return mixed
      */
     public function get($id)
@@ -42,7 +42,8 @@ class Container implements ContainerInterface
     /**
      * Returns true if the container can return an entry for the given identifier.
      *
-     * @param  string $id
+     * @param string $id
+     *
      * @return boolean
      */
     public function has($id)

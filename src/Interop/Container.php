@@ -2,29 +2,30 @@
 
 namespace Zapheus\Bridge\Psr\Interop;
 
-use Psr\Container\ContainerInterface as PsrContainerInterface;
-use Zapheus\Bridge\Psr\Zapheus\Container as ZapheusContainer;
-use Zapheus\Container\ContainerInterface;
+use Psr\Container\ContainerInterface as Psr;
+use Zapheus\Bridge\Psr\Version;
+use Zapheus\Contract\Container\Container as Zapheus;
+
+Version::register('Container', __NAMESPACE__);
 
 /**
- * Zapheus to PSR-11 Container Bridge
+ * @property \Zapheus\Contract\Container\Container $container
+ *
+ * @method mixed   get(string $id)
+ * @method boolean has(string $id)
  *
  * @package Zapheus
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class Container extends ZapheusContainer implements PsrContainerInterface
+class Container extends PsrContainer implements Psr
 {
-    /**
-     * @var \Zapheus\Container\ContainerInterface
-     */
-    protected $container;
-
     /**
      * Initializes the container instance.
      *
-     * @param \Zapheus\Container\ContainerInterface $container
+     * @param \Zapheus\Contract\Container\Container $container
      */
-    public function __construct(ContainerInterface $container)
+    public function __construct(Zapheus $container)
     {
         $this->container = $container;
     }
