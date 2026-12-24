@@ -33,7 +33,7 @@ $psr = new League\Container\Container;
 
 // ... set dependencies here
 
-// Zapheus\Container\ContainerInterface
+// Zapheus\Contract\Container\Container
 $container = new Container($psr);
 ```
 
