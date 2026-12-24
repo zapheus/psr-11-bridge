@@ -1,4 +1,4 @@
-# PSR-11 Bridge
+# PSR-11 (Container) Bridge
 
 [![Latest Version on Packagist][ico-version]][link-packagist]
 [![Software License][ico-license]][link-license]
@@ -6,7 +6,7 @@
 [![Coverage Status][ico-coverage]][link-coverage]
 [![Total Downloads][ico-downloads]][link-downloads]
 
-Converts [PSR-11](http://www.php-fig.org/psr/psr-11) containers to [Zapheus](https://github.com/zapheus/zapheus) containers and vice versa. Also contains an implementation of [PSR-11](http://www.php-fig.org/psr/psr-11).
+Converts [PSR-11](https://www.php-fig.org/psr/psr-11) packages to [Zapheus](https://roug.in/zapheus/) containers and vice versa with its own PSR-11 implementation.
 
 ## Installation
 
@@ -18,13 +18,19 @@ $ composer require zapheus/psr-11-bridge
 
 ## Basic usage
 
-### PSR-11 to Zapheus
+The bridge converts containers in both directions, and also ships its own
+[PSR-11](https://www.php-fig.org/psr/psr-11) implementation under the
+`Zapheus\Bridge\Psr` namespace (`Container`).
+
+### PSR to Zapheus
 
 Install a PSR-11 compliant package first (e.g [League Container](http://container.thephpleague.com)):
 
 ``` bash
 $ composer require league/container
 ```
+
+Wrap a PSR-11 container in a Zapheus container:
 
 ``` php
 use Zapheus\Bridge\Psr\Zapheus\Container;
@@ -33,11 +39,13 @@ $psr = new League\Container\Container;
 
 // ... set dependencies here
 
-// Zapheus\Contract\Container\Container
-$container = new Container($psr);
+/** @var \Zapheus\Contract\Container\Container */
+$app = new Container($psr);
 ```
 
-### Zapheus to PSR-11
+### Zapheus to PSR
+
+Wrap a Zapheus container back into a PSR-11 container:
 
 ``` php
 use Zapheus\Bridge\Psr\Interop\Container;
@@ -46,8 +54,42 @@ $zapheus = new Zapheus\Container\Container;
 
 // ... set dependencies here
 
-// Psr\Container\ContainerInterface
-$container = new Container($zapheus);
+/** @var \Psr\Container\ContainerInterface */
+$app = new Container($zapheus);
+```
+
+### Standalone PSR implementation
+
+The bridge's own PSR-11 container can also be used directly:
+
+``` php
+use Zapheus\Bridge\Psr\Container;
+
+// Defines a sample "Hello" class ---
+class Hello
+{
+    public function greet()
+    {
+        return 'Hello world';
+    }
+}
+// ----------------------------------
+
+$app = new Container;
+
+$hello = new Hello;
+
+// Sets an entry in the container ---
+$app->set('hello', $hello);
+// ----------------------------------
+
+// Returns the "Hello" class ---
+echo $app->get('hello');
+// -----------------------------
+
+// Returns "true" if the class exists ---
+$exists = $app->has('hello');
+// --------------------------------------
 ```
 
 ## Changelog
